@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shuvo Design 1 — Premium YouTube Thumbnail Designer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<style>
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --neon-blue: #00a8ff;
+  --neon-blue-dim: rgba(0, 168, 255, 0.3);
+  --neon-blue-glow: rgba(0, 168, 255, 0.15);
+  --dark-bg: #06080f;
+  --dark-navy: #0a0e1a;
+  --card-bg: rgba(15, 20, 40, 0.6);
+  --card-border: rgba(255, 255, 255, 0.06);
+  --text-primary: #f0f2f8;
+  --text-secondary: #8892b0;
+  --glass-bg: rgba(12, 16, 32, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.08);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background: var(--dark-bg);
+  color: var(--text-primary);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Background Gradient */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(0, 168, 255, 0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 50%, rgba(0, 100, 255, 0.04) 0%, transparent 50%),
+    radial-gradient(ellipse 60% 40% at 20% 80%, rgba(0, 168, 255, 0.04) 0%, transparent 50%),
+    linear-gradient(180deg, #06080f 0%, #0a0e1a 50%, #06080f 100%);
+  z-index: -2;
+  pointer-events: none;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--dark-bg); }
+::-webkit-scrollbar-thumb { background: var(--neon-blue-dim); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--neon-blue); }
+
+/* ==================== NAVBAR ==================== */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 0 2rem;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.navbar.scrolled {
+  background: rgba(6, 8, 15, 0.85);
+  backdrop-filter: blur(20px) saturate(1.5);
+  -webkit-backdrop-filter: blur(20px) saturate(1.5);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.3);
+}
+
+.navbar-inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+}
+
+.nav-logo {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+
+.nav-logo span {
+  color: var(--neon-blue);
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  list-style: none;
+}
+
+.nav-links a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 500;
+  position: relative;
+  transition: color 0.3s ease;
+  padding: 0.25rem 0;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--neon-blue);
+  transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  border-radius: 1px;
+  box-shadow: 0 0 8px var(--neon-blue-dim);
+}
+
+.nav-links a:hover {
+  color: var(--text-primary);
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.nav-cta {
+  background: var(--neon-blue) !important;
+  color: #fff !important;
+  padding: 0.5rem 1.25rem !important;
+  border-radius: 8px;
+  font-weight: 600 !important;
+  transition: all 0.3s ease !important;
+  box-shadow: 0 0 20px rgba(0, 168, 255, 0.2);
+}
+
+.nav-cta::after { display: none !important; }
+
+.nav-cta:hover {
+  box-shadow: 0 0 30px rgba(0, 168, 255, 0.4) !important;
+  transform: translateY(-1px);
+}
+
+.mobile-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px;
+}
+
+.mobile-toggle span {
+  width: 24px;
+  height: 2px;
+  background: var(--text-primary);
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 72px;
+  left: 0;
+  width: 100%;
+  background: rgba(6, 8, 15, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--glass-border);
+  padding: 1.5rem 2rem;
+  z-index: 999;
+}
+
+.mobile-menu.active {
+  display: block;
+  animation: slideDown 0.3s ease;
+}
+
+.mobile-menu a {
+  display: block;
+  color: var(--text-secondary);
+  text-decoration: none;
+  padding: 0.75rem 0;
+  font-size: 1rem;
+  font-weight: 500;
+  border-bottom: 1px solid var(--glass-border);
+  transition: color 0.3s ease;
+}
+
+.mobile-menu a:hover { color: var(--neon-blue); }
+
+.mobile-menu a:last-child { border-bottom: none; }
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==================== PARTICLES ==================== */
+#particles-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* ==================== HERO ==================== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 8rem 2rem 4rem;
+  position: relative;
+}
+
+.hero-content {
+  max-width: 720px;
+  z-index: 1;
+}
+
+.hero-avatar {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  margin: 0 auto 2rem;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-avatar::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, var(--neon-blue), transparent, var(--neon-blue));
+  animation: avatarGlow 4s linear infinite;
+}
+
+.hero-avatar::after {
+  content: '';
+  position: absolute;
+  inset: -20px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 168, 255, 0.15) 0%, transparent 70%);
+  animation: pulseGlow 3s ease-in-out infinite;
+}
+
+@keyframes avatarGlow {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.5; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+.hero-avatar img {
+  width: 122px;
+  height: 122px;
+  border-radius: 50%;
+  object-fit: cover;
+  position: relative;
+  z-index: 1;
+  border: 3px solid var(--dark-bg);
+}
+
+.hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(0, 168, 255, 0.08);
+  border: 1px solid rgba(0, 168, 255, 0.15);
+  padding: 0.4rem 1rem;
+  border-radius: 50px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--neon-blue);
+  margin-bottom: 1.5rem;
+  backdrop-filter: blur(10px);
+}
+
+.hero-badge i {
+  font-size: 0.65rem;
+  animation: blink 2s ease-in-out infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  margin-bottom: 1.25rem;
+  background: linear-gradient(135deg, #ffffff 0%, #c8d6e5 50%, #ffffff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero h1 .highlight {
+  background: linear-gradient(135deg, var(--neon-blue), #5ce1ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.hero p {
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 2.5rem;
+  max-width: 560px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: var(--neon-blue);
+  color: #fff;
+  padding: 0.875rem 2rem;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 0 30px rgba(0, 168, 255, 0.25), 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 50px rgba(0, 168, 255, 0.4), 0 8px 25px rgba(0, 0, 0, 0.4);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--text-primary);
+  padding: 0.875rem 2rem;
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  backdrop-filter: blur(10px);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+/* Hero stats */
+.hero-stats {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  margin-top: 3.5rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.hero-stat {
+  text-align: center;
+}
+
+.hero-stat .number {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+}
+
+.hero-stat .number span { color: var(--neon-blue); }
+
+.hero-stat .label {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-top: 0.25rem;
+}
+
+/* ==================== SECTIONS ==================== */
+section {
+  padding: 6rem 2rem;
+  position: relative;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--neon-blue);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.75rem;
+}
+
+.section-label::before,
+.section-label::after {
+  content: '';
+  width: 20px;
+  height: 1px;
+  background: var(--neon-blue-dim);
+}
+
+.section-title {
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  margin-bottom: 1rem;
+  background: linear-gradient(135deg, #ffffff, #a0b0c8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.section-subtitle {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  max-width: 520px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* ==================== MY WORK ==================== */
+.work-section {
+  padding: 6rem 0;
+  overflow: hidden;
+}
+
+.work-section .section-header {
+  padding: 0 2rem;
+}
+
+.marquee-container {
+  position: relative;
+  margin-bottom: 1.5rem;
+}
+
+.marquee-container::before,
+.marquee-container::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  width: 150px;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.marquee-container::before {
+  left: 0;
+  background: linear-gradient(90deg, var(--dark-bg) 0%, transparent 100%);
+}
+
+.marquee-container::after {
+  right: 0;
+  background: linear-gradient(-90deg, var(--dark-bg) 0%, transparent 100%);
+}
+
+.marquee-track {
+  display: flex;
+  gap: 1.5rem;
+  width: max-content;
+}
+
+.marquee-track.left {
+  animation: scrollLeft 60s linear infinite;
+}
+
+.marquee-track.right {
+  animation: scrollRight 50s linear infinite;
+}
+
+.marquee-track.row3 {
+  animation: scrollLeft 55s linear infinite;
+}
+
+.marquee-container:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes scrollLeft {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes scrollRight {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+.thumb-card {
+  flex-shrink: 0;
+  width: 340px;
+  height: 190px;
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform;
+  cursor: pointer;
+}
+
+.thumb-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(0, 168, 255, 0) 0%, rgba(0, 168, 255, 0) 100%);
+  z-index: 1;
+  transition: background 0.4s ease;
+}
+
+.thumb-card:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 0 40px rgba(0, 168, 255, 0.15), 0 20px 40px rgba(0, 0, 0, 0.4);
+  border-color: rgba(0, 168, 255, 0.2);
+}
+
+.thumb-card:hover::before {
+  background: linear-gradient(135deg, rgba(0, 168, 255, 0.05) 0%, rgba(0, 168, 255, 0.1) 100%);
+}
+
+.thumb-card:hover img {
+  filter: brightness(1.1);
+}
+
+.thumb-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: filter 0.4s ease;
+}
+
+/* Thumbnail placeholder styles */
+.thumb-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 0.5rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  position: relative;
+  overflow: hidden;
+}
+
+.thumb-placeholder .thumb-overlay-text {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  padding: 0.75rem;
+}
+
+.thumb-placeholder .thumb-overlay-text .channel {
+  font-size: 0.7rem;
+  color: var(--neon-blue);
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.thumb-placeholder .thumb-overlay-text .title {
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.3;
+  text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+}
+
+/* Different thumbnail themes */
+.thumb-t1 { background: linear-gradient(135deg, #0f172a, #1e3a5f, #0f172a); }
+.thumb-t2 { background: linear-gradient(135deg, #1a0a2e, #2d1b69, #1a0a2e); }
+.thumb-t3 { background: linear-gradient(135deg, #0a1628, #164e63, #0a1628); }
+.thumb-t4 { background: linear-gradient(135deg, #1c1917, #44403c, #1c1917); }
+.thumb-t5 { background: linear-gradient(135deg, #0c1220, #1e40af, #0c1220); }
+.thumb-t6 { background: linear-gradient(135deg, #0f0f23, #312e81, #0f0f23); }
+.thumb-t7 { background: linear-gradient(135deg, #0d1117, #0ea5e9, #0d1117); }
+.thumb-t8 { background: linear-gradient(135deg, #1a0000, #991b1b, #1a0000); }
+.thumb-t9 { background: linear-gradient(135deg, #0a1f0a, #166534, #0a1f0a); }
+.thumb-t10 { background: linear-gradient(135deg, #1f1206, #d97706, #1f1206); }
+.thumb-t11 { background: linear-gradient(135deg, #170d2e, #7c3aed, #170d2e); }
+.thumb-t12 { background: linear-gradient(135deg, #0b1320, #0369a1, #0b1320); }
+
+.thumb-placeholder .bg-icon {
+  position: absolute;
+  font-size: 4rem;
+  opacity: 0.08;
+  color: #fff;
+  z-index: 1;
+}
+
+.thumb-placeholder .accent-line {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 2;
+}
+
+.thumb-placeholder .accent-line.blue { background: linear-gradient(90deg, transparent, var(--neon-blue), transparent); }
+.thumb-placeholder .accent-line.purple { background: linear-gradient(90deg, transparent, #8b5cf6, transparent); }
+.thumb-placeholder .accent-line.green { background: linear-gradient(90deg, transparent, #10b981, transparent); }
+.thumb-placeholder .accent-line.red { background: linear-gradient(90deg, transparent, #ef4444, transparent); }
+.thumb-placeholder .accent-line.orange { background: linear-gradient(90deg, transparent, #f59e0b, transparent); }
+
+/* Numbers overlay for thumbnails */
+.thumb-number {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(8px);
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  color: rgba(255,255,255,0.8);
+  z-index: 3;
+}
+
+/* ==================== TESTIMONIALS ==================== */
+.testimonials-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.glass-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  padding: 2rem;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(0, 168, 255, 0.15);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3), 0 0 30px rgba(0, 168, 255, 0.05);
+}
+
+.testimonial-card .stars {
+  color: #fbbf24;
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+  letter-spacing: 2px;
+}
+
+.testimonial-card .quote {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+  font-style: italic;
+}
+
+.testimonial-card .quote::before {
+  content: '"';
+  color: var(--neon-blue);
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 0;
+  margin-right: 4px;
+}
+
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.testimonial-author img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--glass-border);
+}
+
+.testimonial-author .avatar-placeholder {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 1rem;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.testimonial-author .info .name {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+}
+
+.testimonial-author .info .role {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+/* ==================== PROCESS ==================== */
+.process-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  position: relative;
+}
+
+.process-line {
+  display: none;
+}
+
+.process-card {
+  text-align: center;
+  position: relative;
+  padding: 2.5rem 1.5rem;
+}
+
+.process-card .step-number {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--neon-blue);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+}
+
+.process-card .icon-wrapper {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  background: rgba(0, 168, 255, 0.08);
+  border: 1px solid rgba(0, 168, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.25rem;
+  font-size: 1.5rem;
+  color: var(--neon-blue);
+  transition: all 0.4s ease;
+}
+
+.process-card:hover .icon-wrapper {
+  background: rgba(0, 168, 255, 0.15);
+  box-shadow: 0 0 30px rgba(0, 168, 255, 0.15);
+  transform: translateY(-3px);
+}
+
+.process-card h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  color: var(--text-primary);
+}
+
+.process-card p {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* Glowing connector dots */
+.process-card::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: -12px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--neon-blue);
+  box-shadow: 0 0 10px var(--neon-blue-dim);
+  transform: translateY(-50%);
+}
+
+.process-card:last-child::after {
+  display: none;
+}
+
+/* ==================== FAQ ==================== */
+.faq-container {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.faq-item {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  margin-bottom: 0.75rem;
+  overflow: hidden;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  transition: all 0.3s ease;
+}
+
+.faq-item:hover {
+  border-color: rgba(0, 168, 255, 0.1);
+}
+
+.faq-item.active {
+  border-color: rgba(0, 168, 255, 0.15);
+  box-shadow: 0 0 20px rgba(0, 168, 255, 0.05);
+}
+
+.faq-question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.25rem 1.5rem;
+  cursor: pointer;
+  gap: 1rem;
+  transition: all 0.3s ease;
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+  color: var(--text-primary);
+  font-family: inherit;
+}
+
+.faq-question h3 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  transition: color 0.3s ease;
+}
+
+.faq-item.active .faq-question h3 {
+  color: var(--neon-blue);
+}
+
+.faq-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.04);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+  transition: all 0.3s ease;
+}
+
+.faq-item.active .faq-icon {
+  background: rgba(0, 168, 255, 0.1);
+  color: var(--neon-blue);
+  transform: rotate(45deg);
+}
+
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.16, 1, 0.3, 1), padding 0.3s ease;
+}
+
+.faq-answer-inner {
+  padding: 0 1.5rem 1.25rem;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* ==================== CTA SECTION ==================== */
+.cta-section {
+  text-align: center;
+  padding: 8rem 2rem;
+  position: relative;
+}
+
+.cta-section::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(0, 168, 255, 0.06) 0%, transparent 60%);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.cta-section .section-title {
+  margin-bottom: 1.25rem;
+}
+
+.cta-section p {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  max-width: 480px;
+  margin: 0 auto 2.5rem;
+  line-height: 1.7;
+}
+
+.btn-cta-large {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: var(--neon-blue);
+  color: #fff;
+  padding: 1rem 2.5rem;
+  border-radius: 14px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 0 40px rgba(0, 168, 255, 0.3), 0 4px 20px rgba(0, 0, 0, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-cta-large::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 50%);
+  border-radius: inherit;
+}
+
+.btn-cta-large:hover {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow: 0 0 60px rgba(0, 168, 255, 0.45), 0 8px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* ==================== FOOTER ==================== */
+.footer {
+  border-top: 1px solid var(--glass-border);
+  padding: 3rem 2rem;
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+}
+
+.footer-brand .logo {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.footer-brand .logo span { color: var(--neon-blue); }
+
+.footer-brand .copyright {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.footer-links {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.footer-links a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--glass-border);
+}
+
+.footer-links a:hover {
+  color: var(--neon-blue);
+  background: rgba(0, 168, 255, 0.08);
+  border-color: rgba(0, 168, 255, 0.15);
+  transform: translateY(-2px);
+}
+
+/* ==================== SCROLL ANIMATIONS ==================== */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* Hero animations */
+.hero-content { animation: fadeUp 1s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==================== RESPONSIVE ==================== */
+@media (max-width: 1024px) {
+  .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
+  .process-grid { grid-template-columns: repeat(2, 1fr); }
+  .process-card::after { display: none; }
+}
+
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .mobile-toggle { display: flex; }
+  
+  .hero { padding: 7rem 1.5rem 3rem; }
+  .hero-stats { gap: 1.5rem; flex-wrap: wrap; }
+  
+  section { padding: 4rem 1.5rem; }
+  
+  .testimonials-grid { grid-template-columns: 1fr; }
+  .process-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
+  
+  .thumb-card { width: 280px; height: 157px; }
+  
+  .footer-inner { flex-direction: column; text-align: center; }
+  
+  .marquee-container::before,
+  .marquee-container::after { width: 60px; }
+}
+
+@media (max-width: 480px) {
+  .process-grid { grid-template-columns: 1fr; }
+  .hero-stat .number { font-size: 1.4rem; }
+  .hero-buttons { flex-direction: column; align-items: center; }
+  .btn-primary, .btn-secondary { width: 100%; justify-content: center; }
+  .thumb-card { width: 250px; height: 140px; }
+}
+</style>
+</head>
+<body>
+
+<!-- Particle Canvas -->
+<canvas id="particles-canvas"></canvas>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+  <div class="navbar-inner">
+    <a href="#" class="nav-logo">Shuvo <span>Design</span> 1</a>
+    <ul class="nav-links">
+      <li><a href="#work">My Work</a></li>
+      <li><a href="#testimonials">Testimonials</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#faq">FAQs</a></li>
+      <li><a href="#book" class="nav-cta">Book a Call</a></li>
+    </ul>
+    <button class="mobile-toggle" id="mobileToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#work" onclick="closeMobile()">My Work</a>
+  <a href="#testimonials" onclick="closeMobile()">Testimonials</a>
+  <a href="#process" onclick="closeMobile()">Process</a>
+  <a href="#faq" onclick="closeMobile()">FAQs</a>
+  <a href="#book" onclick="closeMobile()">Book a Call</a>
+</div>
+
+<!-- Hero -->
+<section class="hero" id="hero">
+  <div class="hero-content">
+    <div class="hero-avatar">
+      <img src="https://api.dicebear.com/7.x/initials/svg?seed=SD&backgroundColor=0a58ca&fontSize=40&textColor=ffffff" alt="Shuvo Design">
+    </div>
+    <div class="hero-badge">
+      <i class="fas fa-circle" style="color: #10b981;"></i>
+      Available for new projects
+    </div>
+    <h1>Hi, I am Shuvo & I make <span class="highlight">High CTR YouTube Thumbnails</span></h1>
+    <p>I help business & finance creators increase views and grow faster with strategic thumbnail design.</p>
+    <div class="hero-buttons">
+      <a href="#book" class="btn-primary"><i class="fas fa-calendar-check"></i> Book a Call</a>
+      <a href="#work" class="btn-secondary"><i class="fas fa-arrow-down"></i> View My Work</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat">
+        <div class="number">250<span>+</span></div>
+        <div class="label">Thumbnails Designed</div>
+      </div>
+      <div class="hero-stat">
+        <div class="number">50<span>+</span></div>
+        <div class="label">Happy Clients</div>
+      </div>
+      <div class="hero-stat">
+        <div class="number">15<span>%</span></div>
+        <div class="label">Avg CTR Increase</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- My Work -->
+<section class="work-section" id="work">
+  <div class="section-header reveal">
+    <div class="section-label">Portfolio</div>
+    <h2 class="section-title">My Work</h2>
+    <p class="section-subtitle">Scroll-stopping thumbnails crafted for business & finance creators who demand results.</p>
+  </div>
+
+  <!-- Row 1 - Left -->
+  <div class="marquee-container">
+    <div class="marquee-track left" id="row1">
+      <!-- Thumbnails generated by JS -->
+    </div>
+  </div>
+
+  <!-- Row 2 - Right -->
+  <div class="marquee-container">
+    <div class="marquee-track right" id="row2">
+    </div>
+  </div>
+
+  <!-- Row 3 - Left slower -->
+  <div class="marquee-container">
+    <div class="marquee-track row3" id="row3">
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials -->
+<section id="testimonials">
+  <div class="section-header reveal">
+    <div class="section-label">Testimonials</div>
+    <h2 class="section-title">What Clients Say</h2>
+    <p class="section-subtitle">Trusted by top business & finance creators on YouTube.</p>
+  </div>
+  <div class="testimonials-grid">
+    <div class="glass-card testimonial-card reveal reveal-delay-1">
+      <div class="stars">★★★★★</div>
+      <p class="quote">Shuvo completely transformed my channel's look. My CTR jumped from 4% to 12% in the first month. His understanding of the finance niche is unmatched.</p>
+      <div class="testimonial-author">
+        <div class="avatar-placeholder" style="background: linear-gradient(135deg, #0ea5e9, #3b82f6);">JM</div>
+        <div class="info">
+          <div class="name">James Mitchell</div>
+          <div class="role">Personal Finance · 820K Subscribers</div>
+        </div>
+      </div>
+    </div>
+    <div class="glass-card testimonial-card reveal reveal-delay-2">
+      <div class="stars">★★★★★</div>
+      <p class="quote">The best thumbnail designer I've ever worked with. He doesn't just design — he strategizes. My views doubled after switching to his thumbnails.</p>
+      <div class="testimonial-author">
+        <div class="avatar-placeholder" style="background: linear-gradient(135deg, #8b5cf6, #a78bfa);">SR</div>
+        <div class="info">
+          <div class="name">Sarah Rodriguez</div>
+          <div class="role">Business Strategy · 1.2M Subscribers</div>
+        </div>
+      </div>
+    </div>
+    <div class="glass-card testimonial-card reveal reveal-delay-3">
+      <div class="stars">★★★★★</div>
+      <p class="quote">Fast delivery, incredible quality, and he actually understands what makes people click. Shuvo is now a permanent part of my content team.</p>
+      <div class="testimonial-author">
+        <div class="avatar-placeholder" style="background: linear-gradient(135deg, #10b981, #34d399);">AK</div>
+        <div class="info">
+          <div class="name">Alex Kim</div>
+          <div class="role">Investing & Stocks · 540K Subscribers</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Process -->
+<section id="process">
+  <div class="section-header reveal">
+    <div class="section-label">How I Work</div>
+    <h2 class="section-title">My Process</h2>
+    <p class="section-subtitle">A proven 4-step system for thumbnails that actually convert.</p>
+  </div>
+  <div class="process-grid">
+    <div class="glass-card process-card reveal reveal-delay-1">
+      <div class="step-number">Step 01</div>
+      <div class="icon-wrapper"><i class="fas fa-search"></i></div>
+      <h3>Research</h3>
+      <p>I analyze your niche, competitors, and top-performing videos to understand what drives clicks in your space.</p>
+    </div>
+    <div class="glass-card process-card reveal reveal-delay-2">
+      <div class="step-number">Step 02</div>
+      <div class="icon-wrapper"><i class="fas fa-chess"></i></div>
+      <h3>Strategy</h3>
+      <p>We craft a visual concept that combines psychology, curiosity gaps, and proven CTR patterns tailored to your audience.</p>
+    </div>
+    <div class="glass-card process-card reveal reveal-delay-3">
+      <div class="step-number">Step 03</div>
+      <div class="icon-wrapper"><i class="fas fa-pen-nib"></i></div>
+      <h3>Design</h3>
+      <p>I bring the concept to life with cinematic quality, bold typography, and scroll-stopping visuals that demand attention.</p>
+    </div>
+    <div class="glass-card process-card reveal reveal-delay-4">
+      <div class="step-number">Step 04</div>
+      <div class="icon-wrapper"><i class="fas fa-chart-line"></i></div>
+      <h3>Optimization</h3>
+      <p>After publishing, we review performance data and iterate — continuously improving your click-through rate.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="section-header reveal">
+    <div class="section-label">Questions</div>
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <p class="section-subtitle">Everything you need to know before we start working together.</p>
+  </div>
+  <div class="faq-container">
+    <div class="faq-item reveal reveal-delay-1">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        <h3>How fast is delivery?</h3>
+        <div class="faq-icon"><i class="fas fa-plus"></i></div>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">Most thumbnails are delivered within 24-48 hours. For rush orders, I offer same-day delivery at no extra charge for retainer clients. I understand that timing is crucial for YouTube content.</div>
+      </div>
+    </div>
+    <div class="faq-item reveal reveal-delay-2">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        <h3>Do you offer revisions?</h3>
+        <div class="faq-icon"><i class="fas fa-plus"></i></div>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">Absolutely! Every project includes unlimited revisions until you're 100% satisfied. My goal is to create thumbnails that perform, so I'll keep refining until we nail it.</div>
+      </div>
+    </div>
+    <div class="faq-item reveal reveal-delay-3">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        <h3>What niches do you work with?</h3>
+        <div class="faq-icon"><i class="fas fa-plus"></i></div>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">I specialize in business, finance, investing, entrepreneurship, and wealth-building channels. This focused expertise means I deeply understand what makes your specific audience click.</div>
+      </div>
+    </div>
+    <div class="faq-item reveal reveal-delay-4">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        <h3>How do we communicate?</h3>
+        <div class="faq-icon"><i class="fas fa-plus"></i></div>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">I'm flexible! We can work via Discord, Slack, WhatsApp, or email — whatever suits your workflow best. I'm responsive and typically reply within a few hours during business days.</div>
+      </div>
+    </div>
+    <div class="faq-item reveal reveal-delay-4">
+      <button class="faq-question" onclick="toggleFaq(this)">
+        <h3>What are your pricing options?</h3>
+        <div class="faq-icon"><i class="fas fa-plus"></i></div>
+      </button>
+      <div class="faq-answer">
+        <div class="faq-answer-inner">I offer both per-thumbnail pricing and monthly retainer packages. Retainer clients get priority delivery, discounted rates, and a dedicated design partnership. Book a call and I'll find the best option for your needs.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section" id="book">
+  <div class="reveal">
+    <div class="section-label">Ready to Start?</div>
+    <h2 class="section-title">Let's Grow Your Channel</h2>
+    <p>Stop losing views to boring thumbnails. Let's create scroll-stopping designs that turn impressions into clicks and clicks into subscribers.</p>
+    <a href="#" class="btn-cta-large"><i class="fas fa-rocket"></i> Schedule a Call</a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="logo">Shuvo <span>Design</span> 1</div>
+      <div class="copyright">© 2026 Shuvo Design 1. All Rights Reserved.</div>
+    </div>
+    <div class="footer-links">
+      <a href="mailto:hello@shuvodesign.com" title="Email"><i class="fas fa-envelope"></i></a>
+      <a href="#" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+      <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+      <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ==================== PARTICLES ====================
+const canvas = document.getElementById('particles-canvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+let mouseX = 0, mouseY = 0;
+
+function resizeCanvas() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+class Particle {
+  constructor() {
+    this.reset();
+  }
+  reset() {
+    this.x = Math.random() * canvas.width;
+    this.y = Math.random() * canvas.height;
+    this.size = Math.random() * 2 + 0.5;
+    this.speedX = (Math.random() - 0.5) * 0.3;
+    this.speedY = (Math.random() - 0.5) * 0.3;
+    this.opacity = Math.random() * 0.4 + 0.1;
+    this.pulse = Math.random() * Math.PI * 2;
+    this.pulseSpeed = Math.random() * 0.02 + 0.005;
+  }
+  update() {
+    this.x += this.speedX;
+    this.y += this.speedY;
+    this.pulse += this.pulseSpeed;
+    if (this.x < 0 || this.x > canvas.width || this.y < 0 || this.y > canvas.height) {
+      this.reset();
+    }
+  }
+  draw() {
+    const currentOpacity = this.opacity * (0.5 + 0.5 * Math.sin(this.pulse));
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(0, 168, 255, ${currentOpacity})`;
+    ctx.fill();
+    // Glow
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size * 3, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(0, 168, 255, ${currentOpacity * 0.15})`;
+    ctx.fill();
+  }
+}
+
+const particleCount = window.innerWidth < 768 ? 30 : 60;
+for (let i = 0; i < particleCount; i++) {
+  particles.push(new Particle());
+}
+
+function animateParticles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particles.forEach(p => {
+    p.update();
+    p.draw();
+  });
+  requestAnimationFrame(animateParticles);
+}
+animateParticles();
+
+// ==================== NAVBAR SCROLL ====================
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 50) {
+    navbar.classList.add('scrolled');
+  } else {
+    navbar.classList.remove('scrolled');
+  }
+});
+
+// ==================== MOBILE MENU ====================
+const mobileToggle = document.getElementById('mobileToggle');
+const mobileMenu = document.getElementById('mobileMenu');
+
+mobileToggle.addEventListener('click', () => {
+  mobileMenu.classList.toggle('active');
+});
+
+function closeMobile() {
+  mobileMenu.classList.remove('active');
+}
+
+// ==================== GENERATE THUMBNAILS ====================
+const thumbData = [
+  { theme: 'thumb-t1', icon: 'fa-chart-line', channel: 'BUSINESS INSIDER', title: 'Why 97% of Traders Lose Money', accent: 'blue' },
+  { theme: 'thumb-t2', icon: 'fa-brain', channel: 'WEALTH MINDSET', title: 'The $1M Morning Routine', accent: 'purple' },
+  { theme: 'thumb-t3', icon: 'fa-building', channel: 'STARTUP HUB', title: 'How I Built a $10M Company', accent: 'blue' },
+  { theme: 'thumb-t4', icon: 'fa-coins', channel: 'CRYPTO KINGS', title: 'Bitcoin to $500K?', accent: 'orange' },
+  { theme: 'thumb-t5', icon: 'fa-piggy-bank', channel: 'SAVE SMART', title: 'Save $50K in 12 Months', accent: 'blue' },
+  { theme: 'thumb-t6', icon: 'fa-gem', channel: 'LUXURY FINANCE', title: 'How the Rich Invest Differently', accent: 'purple' },
+  { theme: 'thumb-t7', icon: 'fa-rocket', channel: 'GROWTH LAB', title: 'Scale to 7-Figures in 2025', accent: 'blue' },
+  { theme: 'thumb-t8', icon: 'fa-fire', channel: 'HOT TAKES', title: 'The Stock Market is RIGGED', accent: 'red' },
+  { theme: 'thumb-t9', icon: 'fa-leaf', channel: 'PASSIVE INCOME', title: '5 Assets That Pay You Monthly', accent: 'green' },
+  { theme: 'thumb-t10', icon: 'fa-bolt', channel: 'HUSTLE MODE', title: 'I Made $100K in 30 Days', accent: 'orange' },
+  { theme: 'thumb-t11', icon: 'fa-lock', channel: 'WEALTH SECRETS', title: 'Warren Buffett\'s Hidden Strategy', accent: 'purple' },
+  { theme: 'thumb-t12', icon: 'fa-dollar-sign', channel: 'MONEY MASTERY', title: 'Quit Your Job with $500/day', accent: 'blue' },
+];
+
+const thumbData2 = [
+  { theme: 'thumb-t9', icon: 'fa-chart-bar', channel: 'INDEX FUNDS', title: 'S&P 500 Will Make You Rich', accent: 'green' },
+  { theme: 'thumb-t5', icon: 'fa-university', channel: 'BANK SECRETS', title: 'Banks Don\'t Want You to Know', accent: 'blue' },
+  { theme: 'thumb-t8', icon: 'fa-exclamation-triangle', channel: 'MARKET WATCH', title: 'The 2025 Crash is Coming', accent: 'red' },
+  { theme: 'thumb-t2', icon: 'fa-graduation-cap', channel: 'BIZ SCHOOL', title: 'MBA in 15 Minutes', accent: 'purple' },
+  { theme: 'thumb-t10', icon: 'fa-house', channel: 'REAL ESTATE', title: 'Buy Your First Property at 25', accent: 'orange' },
+  { theme: 'thumb-t1', icon: 'fa-handshake', channel: 'DEAL MAKER', title: 'Close Any Deal in 60 Seconds', accent: 'blue' },
+  { theme: 'thumb-t6', icon: 'fa-chess-king', channel: 'CEO MINDSET', title: 'Think Like a Billionaire', accent: 'purple' },
+  { theme: 'thumb-t3', icon: 'fa-seedling', channel: 'SIDE HUSTLE', title: '10 Side Hustles for 2025', accent: 'blue' },
+  { theme: 'thumb-t4', icon: 'fa-wallet', channel: 'DEFI DECODED', title: 'Earn 20% APY Safely', accent: 'orange' },
+  { theme: 'thumb-t11', icon: 'fa-star', channel: 'TOP EARNERS', title: 'How He Makes $1M/Month', accent: 'purple' },
+  { theme: 'thumb-t7', icon: 'fa-lightbulb', channel: 'INNOVATE', title: 'The Next Amazon is Here', accent: 'blue' },
+  { theme: 'thumb-t12', icon: 'fa-briefcase', channel: 'CONSULTING', title: 'Charge $500/hr as a Consultant', accent: 'blue' },
+];
+
+const thumbData3 = [
+  { theme: 'thumb-t4', icon: 'fa-trophy', channel: 'WIN BIG', title: 'The #1 Investment for 2025', accent: 'orange' },
+  { theme: 'thumb-t7', icon: 'fa-plane', channel: 'NOMAD WEALTH', title: 'Make Money from Anywhere', accent: 'blue' },
+  { theme: 'thumb-t11', icon: 'fa-key', channel: 'UNLOCK WEALTH', title: '3 Keys to Financial Freedom', accent: 'purple' },
+  { theme: 'thumb-t1', icon: 'fa-shield-alt', channel: 'SAFE INVEST', title: 'Recession-Proof Your Portfolio', accent: 'blue' },
+  { theme: 'thumb-t8', icon: 'fa-bomb', channel: 'BRUTAL TRUTH', title: 'Why You\'re Still Broke', accent: 'red' },
+  { theme: 'thumb-t9', icon: 'fa-tree', channel: 'DIVIDEND KING', title: '$5K/Month in Dividends', accent: 'green' },
+  { theme: 'thumb-t10', icon: 'fa-fire-alt', channel: 'FIRE MOVEMENT', title: 'Retire at 35 — Here\'s How', accent: 'orange' },
+  { theme: 'thumb-t2', icon: 'fa-book', channel: 'BOOK CLUB', title: '5 Books That Made Me Rich', accent: 'purple' },
+  { theme: 'thumb-t3', icon: 'fa-cog', channel: 'AUTOMATE', title: 'Automate Your Income Streams', accent: 'blue' },
+  { theme: 'thumb-t5', icon: 'fa-money-bill-wave', channel: 'TAX HACKS', title: 'Pay Zero Taxes Legally', accent: 'blue' },
+  { theme: 'thumb-t6', icon: 'fa-crown', channel: 'ELITE FINANCE', title: 'The Wealthy Play a Different Game', accent: 'purple' },
+  { theme: 'thumb-t12', icon: 'fa-laptop-code', channel: 'DIGITAL BIZ', title: 'Start a $10K/mo Online Biz', accent: 'blue' },
+];
+
+function createThumbHTML(data) {
+  const views = (Math.floor(Math.random() * 900) + 100) + 'K views';
+  return `
+    <div class="thumb-card">
+      <div class="thumb-placeholder ${data.theme}">
+        <i class="fas ${data.icon} bg-icon"></i>
+        <div class="thumb-overlay-text">
+          <div class="channel">${data.channel}</div>
+          <div class="title">${data.title}</div>
+        </div>
+        <div class="accent-line ${data.accent}"></div>
+      </div>
+      <div class="thumb-number">${views}</div>
+    </div>
+  `;
+}
+
+function populateRow(rowId, data) {
+  const row = document.getElementById(rowId);
+  // Double the content for seamless loop
+  const html = data.map(d => createThumbHTML(d)).join('');
+  row.innerHTML = html + html;
+}
+
+populateRow('row1', thumbData);
+populateRow('row2', thumbData2);
+populateRow('row3', thumbData3);
+
+// ==================== FAQ ACCORDION ====================
+function toggleFaq(btn) {
+  const item = btn.closest('.faq-item');
+  const answer = item.querySelector('.faq-answer');
+  const isActive = item.classList.contains('active');
+  
+  // Close all
+  document.querySelectorAll('.faq-item').forEach(faq => {
+    faq.classList.remove('active');
+    faq.querySelector('.faq-answer').style.maxHeight = '0';
+  });
+  
+  if (!isActive) {
+    item.classList.add('active');
+    answer.style.maxHeight = answer.scrollHeight + 'px';
+  }
+}
+
+// ==================== SCROLL REVEAL ====================
+const revealElements = document.querySelectorAll('.reveal');
+
+function checkReveal() {
+  const windowHeight = window.innerHeight;
+  revealElements.forEach(el => {
+    const elementTop = el.getBoundingClientRect().top;
+    if (elementTop < windowHeight - 80) {
+      el.classList.add('visible');
+    }
+  });
+}
+
+window.addEventListener('scroll', checkReveal);
+window.addEventListener('load', checkReveal);
+
+// ==================== SMOOTH SCROLL FOR NAV LINKS ====================
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+  anchor.addEventListener('click', function(e) {
+    const href = this.getAttribute('href');
+    if (href === '#') return;
+    e.preventDefault();
+    const target = document.querySelector(href);
+    if (target) {
+      const offset = 80;
+      const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
+      window.scrollTo({ top, behavior: 'smooth' });
+    }
+  });
+});
+
+// ==================== COUNTER ANIMATION ====================
+function animateCounters() {
+  const counters = document.querySelectorAll('.hero-stat .number');
+  counters.forEach(counter => {
+    const text = counter.textContent;
+    const match = text.match(/(\d+)/);
+    if (!match) return;
+    const target = parseInt(match[1]);
+    const suffix = text.replace(match[1], '');
+    let current = 0;
+    const increment = target / 60;
+    const timer = setInterval(() => {
+      current += increment;
+      if (current >= target) {
+        current = target;
+        clearInterval(timer);
+      }
+      counter.innerHTML = Math.floor(current) + suffix.replace(/(\d)/, '<span>$1</span>').replace(/(\+|%)/, '<span>$1</span>');
+    }, 25);
+  });
+}
+
+// Trigger counter animation when hero is visible
+const heroObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      setTimeout(animateCounters, 500);
+      heroObserver.disconnect();
+    }
+  });
+}, { threshold: 0.5 });
+
+const heroStats = document.querySelector('.hero-stats');
+if (heroStats) heroObserver.observe(heroStats);
+</script>
+
+</body>
+</html>
+```
